@@ -1,97 +1,72 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Public APIs"
+description: "A collaborative list of 1,500+ free public APIs across 52 categories, curated for developers."
 ---
 
-## Setting up
+Discover and integrate free public APIs into your applications. Browse by category, filter by authentication type, and access the full dataset programmatically.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Fetch your first API entry in under 5 minutes using the JSON database.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Browse Categories" icon="grid" href="/categories/overview">
+    Explore all 52 API categories — from Animals to Weather.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Data Access" icon="database" href="/data/json-api">
+    Access the full API list programmatically via GitHub-hosted JSON files.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Contributing" icon="code-pull-request" href="/contributing/overview">
+    Add a new API to the list and help the community grow.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What is Public APIs?
 
-Everything you need to create world-class documentation.
+Public APIs is a community-maintained directory of free, publicly accessible APIs. Every entry includes:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **API name and link** to official documentation
+- **Authentication type** — `apiKey`, `OAuth`, or `No` auth required
+- **HTTPS support** — whether the API uses a secure connection
+- **CORS support** — whether the API can be called from a browser
 
-## Need inspiration?
+The directory is available as a human-readable list in the GitHub repository and as a machine-readable JSON database for programmatic access.
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## Get started
+
+<Steps>
+  <Step title="Browse the categories">
+    Explore [52 API categories](/categories/overview) to find APIs relevant to your project — from finance and weather to entertainment and machine learning.
+  </Step>
+  <Step title="Check authentication requirements">
+    Each entry shows the auth type. Use the [authentication guide](/guides/authentication) to understand what each type means and how to obtain credentials.
+  </Step>
+  <Step title="Access data programmatically">
+    Use the [JSON API](/data/json-api) to fetch the full list via Octokit or a direct HTTP request — no server required.
+  </Step>
+  <Step title="Contribute">
+    Know a great free API that's missing? Follow the [contribution guide](/contributing/adding-an-api) to submit a pull request.
+  </Step>
+</Steps>
+
+## Explore by category
+
+<CardGroup cols={3}>
+  <Card title="Animals & Entertainment" icon="paw" href="/categories/animals-anime-entertainment">
+    Animals, Anime, Games, Music, Video, and more
+  </Card>
+  <Card title="Business & Finance" icon="chart-line" href="/categories/business-finance-crypto">
+    Finance, Cryptocurrency, Currency Exchange, Business
+  </Card>
+  <Card title="Development Tools" icon="code" href="/categories/development-tools">
+    Development, Cloud Storage, CI, Open Source tools
+  </Card>
+  <Card title="Data & Science" icon="flask" href="/categories/data-science-ml">
+    Science, Math, Machine Learning, Open Data
+  </Card>
+  <Card title="Government & Open Data" icon="landmark" href="/categories/government-open-data">
+    Government, Environment, Health, Patent data
+  </Card>
+  <Card title="Social & Communication" icon="users" href="/categories/social-media-communication">
+    Social, News, Email, Phone, Tracking
+  </Card>
+</CardGroup>

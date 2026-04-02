@@ -1,0 +1,94 @@
+---
+title: "CORS & HTTPS"
+description: "Understanding CORS support and HTTPS requirements when calling public APIs"
+---
+
+Two fields in every directory entry — **CORS** and **HTTPS** — determine where and how safely you can call an API. Understanding them will save you from runtime errors and security issues.
+
+## What is CORS?
+
+When JavaScript running in a browser makes a request to a different domain (a "cross-origin" request), the browser enforces the **Same-Origin Policy** by default. This means the request is blocked unless the server explicitly tells the browser it is allowed.
+
+That permission mechanism is called **Cross-Origin Resource Sharing (CORS)**. A server opts in by sending specific HTTP response headers (like `Access-Control-Allow-Origin`). Without them, the browser blocks the response — even if the server returns a successful status code.
+
+This restriction applies only to **browser-based JavaScript**. Requests from servers, serverless functions, or tools like `curl` and Postman are never subject to CORS.
+
+## CORS values in the directory
+
+<CardGroup cols={3}>
+  <Card title="yes" icon="circle-check">
+    The API supports CORS. Safe to call directly from browser JavaScript without a proxy or workaround.
+  </Card>
+  <Card title="no" icon="circle-xmark">
+    The API does not support CORS. Browser requests will be blocked. You must call this API from a server or backend proxy.
+  </Card>
+  <Card title="unknown" icon="circle-question">
+    CORS support was not tested at the time of listing. It may or may not work in the browser. Try it, but have a server-side fallback ready.
+  </Card>
+</CardGroup>
+
+## HTTPS
+
+HTTPS encrypts traffic between your application and the API server, protecting data in transit. The **HTTPS** column in the directory has two values:
+
+- **Yes** — the API is served over HTTPS. Use it in any environment, including production.
+- **No** — the API is HTTP-only. Modern browsers block mixed content (loading HTTP resources from an HTTPS page), and data sent over plain HTTP is unencrypted.
+
+<Warning>
+  Avoid using HTTP-only APIs in production applications. They expose data to interception and will be blocked by browsers on HTTPS pages. Prefer APIs with HTTPS: Yes for any user-facing or data-sensitive use case.
+</Warning>
+
+## Working around CORS from the browser
+
+If the API you need has `CORS: No` or `CORS: Unknown`, you have two options:
+
+**Option 1: Use a backend or serverless function as a proxy**
+
+Create a small server-side endpoint that forwards the request to the API and returns the result. Your browser-side code calls your own server, which has no CORS restrictions.
+
+```javascript
+// Node.js / Express proxy example
+const express = require("express");
+const app = express();
+
+app.get("/api/proxy", async (req, res) => {
+  const response = await fetch("https://api.example.com/data", {
+    headers: {
+      Authorization: `Bearer ${process.env.API_KEY}`,
+    },
+  });
+  const data = await response.json();
+  res.json(data);
+});
+
+app.listen(3000);
+```
+
+Your frontend then calls `/api/proxy` instead of the third-party API directly.
+
+**Option 2: Choose APIs that support CORS**
+
+Filter the directory for entries where `CORS: Yes`. This is always the simplest path for browser-based apps.
+
+## Filtering for HTTPS and CORS support
+
+The public APIs data is available as a structured JSON file. You can filter it programmatically to find only APIs that support both HTTPS and CORS:
+
+```javascript
+// Load resources.json — full fetch options at /data/json-api
+const response = await fetch(
+  "https://raw.githubusercontent.com/marcelscruz/public-apis/main/db/resources.json"
+);
+const { count, entries } = await response.json();
+
+const browserSafeApis = entries.filter(
+  (api) => api.HTTPS === true && api.Cors === "yes"
+);
+
+console.log(`Found ${browserSafeApis.length} browser-safe APIs`);
+browserSafeApis.forEach((api) => {
+  console.log(`${api.API} — ${api.Category}`);
+});
+```
+
+This gives you a list of APIs you can call directly from the browser without a proxy and without mixed-content warnings.

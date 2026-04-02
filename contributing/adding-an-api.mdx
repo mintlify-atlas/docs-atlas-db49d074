@@ -1,0 +1,111 @@
+---
+title: "Adding an API"
+description: "Step-by-step guide to adding a new API to the Public APIs directory"
+---
+
+<Warning>
+  Only edit `README.md`. The `/db` folder is auto-generated and must not be modified directly.
+</Warning>
+
+<Steps>
+  <Step title="Fork and clone the repository">
+    Fork the repository on GitHub, then clone your fork locally and add the upstream remote:
+
+    ```bash
+    git clone https://github.com/<your-username>/public-apis.git
+    cd public-apis
+    git remote add upstream https://github.com/marcelscruz/public-apis.git
+    ```
+
+    Pulling from `upstream` regularly keeps your fork up to date and reduces merge conflicts.
+  </Step>
+
+  <Step title="Create a branch">
+    Create a descriptive branch for your addition:
+
+    ```bash
+    git checkout -b add-nasa-api
+    ```
+  </Step>
+
+  <Step title="Find the right category">
+    Open `README.md` and identify the most relevant category for the API you want to add. If the API fits multiple categories, choose the one most in line with its primary service.
+
+    For example, the Instagram API is listed under `Social` rather than `Photography` because it is primarily a social network.
+
+    Your entry must be placed in alphabetical order within the chosen category section.
+  </Step>
+
+  <Step title="Add the entry">
+    Each entry follows this exact table format:
+
+    ```text
+    | [API Name](https://link-to-docs) | Description of API | Auth | HTTPS | CORS |
+    ```
+
+    Example:
+
+    ```text
+    | [NASA](https://api.nasa.gov) | NASA data, including imagery | No | Yes | Yes |
+    ```
+
+    **`Auth` accepted values:**
+    - `OAuth` — the API supports OAuth
+    - `apiKey` — the API uses a private key string or token
+    - `X-Mashape-Key` — the name of the header to be sent
+    - `No` — no authentication required
+    - `User-Agent` — the name of the header to be sent with requests
+
+    **`CORS` accepted values:**
+    - `Yes` — the API supports CORS
+    - `No` — the API does not support CORS
+    - `Unknown` — CORS support is unknown
+
+    Each table column must be padded with one space on either side.
+  </Step>
+
+  <Step title="Verify the entry">
+    Before committing, confirm all of the following:
+
+    - The URL starts with `http://` or `https://`
+    - The API name does **not** end with "API" (use `Gmail`, not `Gmail API`)
+    - The API name does not include the TLD (use `Gmail`, not `Gmail.com`)
+    - The description is 100 characters or fewer
+    - The entry is in alphabetical order within the section
+    - The API is not already listed in the directory
+  </Step>
+
+  <Step title="Commit and push">
+    Use a descriptive commit message in this format:
+
+    ```text
+    Add <API-name> API to <Category>
+    ```
+
+    Example:
+
+    ```bash
+    git add README.md
+    git commit -m "Add NASA API to Science & Math"
+    git push origin add-nasa-api
+    ```
+
+    <Tip>
+      Squash all commits into a single commit before opening your pull request. If changes are requested during review, squash the additional commits as well before pushing again.
+    </Tip>
+  </Step>
+
+  <Step title="Open a pull request">
+    Open a pull request targeting the `main` branch of `marcelscruz/public-apis`.
+
+    Use this format for the PR title:
+
+    ```text
+    Add <API-name> API
+    ```
+
+    Example: `Add NASA API`
+
+    Search existing pull requests and issues before opening yours to avoid duplicates.
+  </Step>
+</Steps>

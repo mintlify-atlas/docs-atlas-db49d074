@@ -1,0 +1,41 @@
+---
+title: "Contributing Overview"
+description: "How to contribute to Public APIs — the community-maintained API directory"
+---
+
+Public APIs is a community-driven directory of free public APIs for developers. Every entry is contributed and maintained by the community — not by a company or marketing team. The goal is to help developers quickly find free, usable APIs for building applications.
+
+<Note>
+  APIs must have full, free access or at least a free tier to be listed. APIs that require purchasing a device or service before use are not accepted — even if the API itself is technically free. For example, an API that controls a smart outlet would be rejected because it requires purchasing the hardware first.
+</Note>
+
+## Where to start
+
+<CardGroup cols={2}>
+  <Card title="Adding an API" icon="plus" href="/contributing/adding-an-api">
+    Step-by-step guide to adding a new API entry to the directory.
+  </Card>
+  <Card title="PR guidelines" icon="git-pull-request" href="/contributing/pull-request-guidelines">
+    Requirements and best practices for submitting pull requests.
+  </Card>
+</CardGroup>
+
+## How the repository works
+
+All API entries live in `README.md`. The `/db` folder is auto-generated from `README.md` and must never be edited directly.
+
+<Warning>
+  Do not edit any files in the `/db` folder. Changes to `/db` will be overwritten automatically. All contributions must be made to `README.md`.
+</Warning>
+
+## What makes a good contribution
+
+Before submitting, make sure your contribution meets all of these criteria:
+
+- **Free access** — The API must be free to use or offer a free tier. Paid-only APIs are not accepted.
+- **Proper documentation** — The API must have publicly accessible documentation.
+- **One API per PR** — Each pull request should add exactly one API entry.
+- **Alphabetical order** — The entry must be placed in alphabetical order within its category section.
+- **Description length** — The description must be 100 characters or fewer.
+
+This project is not a marketing tool. Pull requests that appear to be commercial promotions will not be accepted.

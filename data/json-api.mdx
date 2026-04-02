@@ -1,0 +1,143 @@
+---
+title: "JSON Data API"
+description: "Access the full Public APIs database programmatically via GitHub-hosted JSON files"
+---
+
+## Overview
+
+The `/db` folder in the [GitHub repository](https://github.com/marcelscruz/public-apis) contains two auto-generated JSON files updated on every commit to `main`. No API key is required — use Octokit with your GitHub token or fetch the raw download URL directly.
+
+## Files available
+
+<CardGroup cols={2}>
+  <Card title="resources.json" icon="database">
+    Full list of all 1,500+ APIs with metadata including auth type, CORS support, HTTPS, and more.
+  </Card>
+  <Card title="categories.json" icon="folder">
+    List of all 52 categories with human-readable name and URL-friendly slug.
+  </Card>
+</CardGroup>
+
+## Fetching with Octokit
+
+```ts
+import { Octokit } from 'octokit'
+
+async function fetchResources(file: string) {
+    const octokit = new Octokit({ auth: process.env.GITHUB_ACCESS_TOKEN })
+
+    const { data } = await octokit.rest.repos.getContent({
+        owner: 'marcelscruz',
+        repo: 'public-apis',
+        path: `/db/${file}.json`,
+    })
+
+    if (data.download_url) {
+        const result = await fetch(data.download_url)
+
+        if (!result.ok) {
+            throw new Error(`Unexpected response ${result.statusText}`)
+        }
+
+        return await result.json()
+    } else {
+        throw new Error('Download URL not found')
+    }
+}
+```
+
+Call `fetchResources('resources')` to fetch all API entries, or `fetchResources('categories')` to fetch all categories.
+
+`GITHUB_ACCESS_TOKEN` is optional for public repos but recommended to avoid GitHub's unauthenticated rate limits (60 requests/hour).
+
+You can also fetch the files directly without Octokit:
+
+```javascript
+const response = await fetch(
+  'https://raw.githubusercontent.com/marcelscruz/public-apis/main/db/resources.json'
+);
+const { count, entries } = await response.json();
+```
+
+## Response schema
+
+### resources.json
+
+<ResponseField name="count" type="number">
+  Total number of API entries.
+</ResponseField>
+
+<ResponseField name="entries" type="array">
+  Array of API entry objects.
+
+  <Expandable title="Entry object properties">
+    <ResponseField name="API" type="string">
+      Name of the API.
+    </ResponseField>
+    <ResponseField name="Auth" type="string">
+      Authentication type: `"apiKey"`, `"OAuth"`, or `""` (empty string means no auth required).
+    </ResponseField>
+    <ResponseField name="Category" type="string">
+      Category name the API belongs to (e.g., `"Weather"`, `"Animals"`).
+    </ResponseField>
+    <ResponseField name="Cors" type="string">
+      CORS support: `"yes"`, `"no"`, or `"unknown"`.
+    </ResponseField>
+    <ResponseField name="Description" type="string">
+      Short description of the API.
+    </ResponseField>
+    <ResponseField name="HTTPS" type="boolean">
+      Whether the API endpoint uses HTTPS.
+    </ResponseField>
+    <ResponseField name="Link" type="string">
+      URL to the API documentation or homepage.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### categories.json
+
+<ResponseField name="count" type="number">
+  Total number of categories.
+</ResponseField>
+
+<ResponseField name="entries" type="array">
+  Array of category objects.
+
+  <Expandable title="Category object properties">
+    <ResponseField name="name" type="string">
+      Human-readable category name (e.g., `"Weather"`).
+    </ResponseField>
+    <ResponseField name="slug" type="string">
+      URL-friendly slug (e.g., `"weather"`).
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Filtering examples
+
+```javascript
+const response = await fetch(
+  'https://raw.githubusercontent.com/marcelscruz/public-apis/main/db/resources.json'
+);
+const { entries } = await response.json();
+
+// Filter no-auth APIs
+const noAuthApis = entries.filter(api => api.Auth === '');
+
+// Weather APIs with CORS support
+const weatherWithCors = entries.filter(
+  api => api.Category === 'Weather' && api.Cors === 'yes'
+);
+
+// Get all categories from resources
+const categories = [...new Set(entries.map(api => api.Category))].sort();
+```
+
+<Note>
+  APIs with no authentication have `Auth` set to an empty string `""`, not the string `"No"`. Filter with `api.Auth === ''` to find them.
+</Note>
+
+<Tip>
+  The JSON files are regenerated on every commit to `main`. If you need stable data for your application, cache the files locally rather than fetching on every request.
+</Tip>

@@ -1,0 +1,128 @@
+---
+title: "Choosing an API"
+description: "How to evaluate and select the right public API for your project"
+---
+
+With 1,500+ APIs across 52 categories, finding the right one takes more than a keyword search. This guide gives you a structured decision framework and common scenario shortcuts.
+
+## Decision framework
+
+<Steps>
+  <Step title="Identify your use case — browse by category">
+    Start with the category that best matches the data or functionality you need. The directory organizes APIs by domain: Animals, Weather, Finance, Geocoding, and so on. Browse the [categories overview](/categories/overview) to find the right section.
+
+    If an API could fit in multiple categories, it is listed in the one most aligned with its primary use case.
+  </Step>
+
+  <Step title="Check auth requirements">
+    The **Auth** column tells you what credentials are needed:
+
+    - `No` — no registration required; call it immediately
+    - `apiKey` — register on the provider's site to get a key; takes minutes to hours
+    - `OAuth` — register an OAuth app; more setup, required when acting on behalf of users
+
+    For quick prototypes or learning projects, prefer `Auth: No`. For production integrations, `apiKey` is common and manageable. Reserve `OAuth` for when you genuinely need user-delegated access.
+
+    See the [Authentication guide](/guides/authentication) for full details on each type.
+  </Step>
+
+  <Step title="Check HTTPS and CORS">
+    - If you are building a **browser app**, filter for `CORS: Yes`. Calls to APIs without CORS support will be blocked by the browser.
+    - Always prefer `HTTPS: Yes` for any production use. HTTP-only APIs expose data in transit and may be blocked by browsers on HTTPS pages.
+
+    See the [CORS & HTTPS guide](/guides/cors-https) for workarounds when CORS is not supported.
+  </Step>
+
+  <Step title="Read the API documentation">
+    Always visit the provider's official docs before committing to an API. Look for:
+
+    - **Rate limits** — how many requests per minute, hour, or day on the free tier
+    - **Quotas** — monthly caps or data volume limits
+    - **Terms of use** — restrictions on commercial use, attribution requirements, or data redistribution
+    - **Stability** — versioning policy and how breaking changes are communicated
+
+    Rate limits in particular can catch you off guard in production if not checked upfront.
+  </Step>
+
+  <Step title="Test with a quick request">
+    Before writing integration code, verify the API works as documented with a direct request:
+
+    ```bash
+    # Test a no-auth API
+    curl https://dog.ceo/api/breeds/image/random
+
+    # Test an API key endpoint
+    curl "https://api.example.com/data?api_key=YOUR_KEY"
+
+    # Test with an Authorization header
+    curl -H "Authorization: Bearer YOUR_TOKEN" https://api.example.com/data
+    ```
+
+    Use [Postman](https://www.postman.com/), [Hoppscotch](https://hoppscotch.io/), or `curl` to confirm the response shape before building around it.
+  </Step>
+</Steps>
+
+## Common scenarios
+
+<AccordionGroup>
+  <Accordion title="I'm building a browser app">
+    You need an API that can be called directly from JavaScript running in the browser. Filter for `CORS: Yes`. Without CORS support, the browser will block the response regardless of what the server returns.
+
+    Also ensure `HTTPS: Yes` to avoid mixed-content blocks if your site is served over HTTPS.
+
+    If the API you need has `CORS: No`, you will need a server-side proxy. See the [CORS & HTTPS guide](/guides/cors-https) for a proxy pattern.
+  </Accordion>
+
+  <Accordion title="I need a no-signup prototype">
+    Filter for `Auth: No`. These APIs require zero configuration — no account, no key, no OAuth app. You can make your first request immediately.
+
+    Many popular options exist across categories: Open-Meteo for weather, Dog Pics API for images, PokéAPI for data, and PoetryDB for text content.
+  </Accordion>
+
+  <Accordion title="I need production-grade reliability">
+    Check `HTTPS: Yes` first — this is non-negotiable for production. Then read the provider's documentation carefully for:
+
+    - Uptime SLAs or status pages
+    - Rate limits on the free tier vs. paid tiers
+    - Whether the free tier has sufficient quota for your expected traffic
+    - How the provider communicates outages and deprecations
+
+    Avoid APIs marked with `CORS: Unknown` in browser contexts without testing, and have a fallback if the API goes down.
+  </Accordion>
+
+  <Accordion title="I need data from multiple APIs">
+    The directory is organized by category, but many projects combine data from several. For example, a travel app might use Geocoding + Weather + Transportation APIs together.
+
+    Browse related categories and check that the auth and CORS requirements are compatible with your architecture. If you are combining a CORS-supported API with one that is not, you will need a proxy layer anyway — use that opportunity to call all APIs server-side for consistency.
+  </Accordion>
+</AccordionGroup>
+
+## Filtering resources.json by multiple criteria
+
+The directory's structured data lets you filter programmatically. Here is an example that returns only APIs with no auth requirement, HTTPS support, and CORS enabled — ideal for browser prototypes:
+
+```javascript
+// Load the public APIs data (see /data/json-api for fetch options)
+const response = await fetch(
+  "https://raw.githubusercontent.com/marcelscruz/public-apis/main/db/resources.json"
+);
+const { entries } = await response.json();
+
+const easyStartApis = entries.filter(
+  (api) =>
+    api.Auth === "" &&       // No auth required
+    api.HTTPS === true &&    // HTTPS supported
+    api.Cors === "yes"       // CORS supported
+);
+
+console.log(`${easyStartApis.length} APIs ready to use with no setup:`);
+easyStartApis.forEach((api) => {
+  console.log(`[${api.Category}] ${api.API} — ${api.Description}`);
+});
+```
+
+Adjust the filter criteria to match your requirements. For example, swap `api.Auth === ""` for `api.Auth === "apiKey"` to find APIs that need a key but still support CORS.
+
+<Tip>
+  Always check an API's rate limits before going to production. Free tiers often have generous limits for development but can be quickly exhausted under real traffic. Look for the provider's pricing or rate-limit documentation before building anything that will scale.
+</Tip>

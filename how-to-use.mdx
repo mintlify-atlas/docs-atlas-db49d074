@@ -1,0 +1,110 @@
+---
+title: "How to use this directory"
+description: "Understanding API entries, metadata fields, and how to filter and evaluate APIs for your project"
+---
+
+Each entry in the directory describes a single API with five metadata fields. Understanding what these fields mean helps you quickly decide whether an API is suitable for your project.
+
+## Metadata fields
+
+<ResponseField name="API" type="string" required>
+  The name of the API. In the README table, this links directly to the API's official documentation or homepage.
+</ResponseField>
+
+<ResponseField name="Description" type="string" required>
+  A short summary of what the API provides, kept to approximately 100 characters. Intended to give you enough context to decide whether to investigate further.
+</ResponseField>
+
+<ResponseField name="Auth" type="string" required>
+  The authentication method required to use the API. Possible values are `apiKey`, `OAuth`, or an empty string (no auth required).
+</ResponseField>
+
+<ResponseField name="HTTPS" type="boolean" required>
+  Whether the API endpoint is served over HTTPS. Prefer APIs where this is `true`, especially for production use.
+</ResponseField>
+
+<ResponseField name="Cors" type="string" required>
+  Whether the API supports cross-origin requests. Possible values are `yes`, `no`, or `unknown`. Relevant when calling APIs directly from a browser.
+</ResponseField>
+
+## Authentication types
+
+<AccordionGroup>
+  <Accordion title="No auth (empty string)">
+    The API requires no credentials. You can call it directly without registering, obtaining a token, or including any headers. These are the easiest APIs to get started with.
+
+    In `resources.json`, these entries have an empty `Auth` field (`"Auth": ""`).
+
+    Example: Open-Meteo, Dog Pics, HTTP Cat.
+  </Accordion>
+
+  <Accordion title="apiKey">
+    The API requires a private key or token, typically obtained by creating an account on the provider's website. You include the key in your request — usually as a query parameter or request header.
+
+    In `resources.json`: `"Auth": "apiKey"`.
+
+    Example: OpenWeatherMap, eBird, Google Safe Browsing.
+
+    See the [authentication guide](/guides/authentication) for how to handle API keys securely.
+  </Accordion>
+
+  <Accordion title="OAuth">
+    The API uses an OAuth flow, typically when access to user-owned data is required. You must redirect users through an authorization step to obtain an access token before making requests on their behalf.
+
+    In `resources.json`: `"Auth": "OAuth"`.
+
+    Example: Dribbble, AniList, MyAnimeList.
+
+    See the [authentication guide](/guides/authentication) for details on implementing OAuth flows.
+  </Accordion>
+
+  <Accordion title="X-Mashape-Key / User-Agent">
+    A small number of entries use a named header as their auth field rather than a generic type. `X-Mashape-Key` indicates the API uses a RapidAPI-style key sent in that specific header. `User-Agent` indicates the API identifies callers by their `User-Agent` request header.
+
+    These appear in `resources.json` as `"Auth": "X-Mashape-Key"` or `"Auth": "User-Agent"`. Check the provider's documentation for the exact header format required.
+  </Accordion>
+</AccordionGroup>
+
+## CORS values
+
+CORS (Cross-Origin Resource Sharing) determines whether a browser can make direct requests to the API from a different origin. This matters when building web applications that call APIs client-side.
+
+| Value | Meaning |
+|---|---|
+| `yes` | The API sends CORS headers. Safe to call from a browser. |
+| `no` | The API does not support cross-origin requests. Calls must be proxied through your own server. |
+| `unknown` | CORS support was not tested when the entry was submitted. |
+
+<Info>
+  A `Cors` value of `unknown` does not mean the API lacks CORS support — only that it has not been verified. Check the API's documentation directly, or test it yourself before ruling it out.
+</Info>
+
+For a deeper explanation of CORS and how to work around restrictions, see the [CORS and HTTPS guide](/guides/cors-https).
+
+## Filtering the dataset
+
+You can filter the JSON dataset programmatically by any field. Here are common patterns:
+
+```javascript filter-examples.js
+const response = await fetch(
+  'https://raw.githubusercontent.com/marcelscruz/public-apis/main/db/resources.json'
+)
+const { entries } = await response.json()
+
+// APIs with no auth required
+const noAuth = entries.filter((e) => e.Auth === '')
+
+// APIs with CORS support (browser-friendly)
+const corsEnabled = entries.filter((e) => e.Cors === 'yes')
+
+// APIs using HTTPS
+const httpsOnly = entries.filter((e) => e.HTTPS === true)
+
+// Combine: no auth + CORS + HTTPS (best for quick browser prototyping)
+const easyToUse = entries.filter(
+  (e) => e.Auth === '' && e.Cors === 'yes' && e.HTTPS === true
+)
+
+// Filter by category
+const financeApis = entries.filter((e) => e.Category === 'Finance')
+```

@@ -1,0 +1,67 @@
+---
+title: "Pull Request Guidelines"
+description: "Requirements and best practices for submitting pull requests to Public APIs"
+---
+
+Following these guidelines helps maintainers review PRs faster and ensures your contribution is accepted.
+
+<AccordionGroup>
+  <Accordion title="Entry format rules">
+    - Each table column must be padded with one space on either side
+    - The description must not exceed 100 characters
+    - Entries must be in alphabetical order within their category section
+    - The URL must start with `http://` or `https://`
+    - The API name must not end with `API` (use `Gmail`, not `Gmail API`)
+    - The API name must not include the TLD (use `Gmail`, not `Gmail.com`)
+    - Do not add version updates for APIs that are already listed — old versions become deprecated
+    - Do not edit any files in the `/db` folder — it is auto-generated from `README.md`
+  </Accordion>
+
+  <Accordion title="PR requirements">
+    - Submit one API per pull request
+    - PR title format: `Add <API-name> API`
+    - Commit message format: `Add <API-name> API to <Category>`
+    - Squash all commits into a single commit before opening the PR
+    - Target the `main` branch of `marcelscruz/public-apis`
+    - Search existing pull requests and issues before opening yours to avoid duplicates
+  </Accordion>
+
+  <Accordion title="What gets rejected">
+    - APIs that require a paid subscription or the purchase of a device/service
+    - Pull requests that appear to be marketing attempts for commercial products
+    - APIs without proper, publicly accessible documentation
+    - Duplicate entries already present in the directory
+  </Accordion>
+
+  <Accordion title="After submitting">
+    Opening a pull request triggers a build that checks the validity of all links in the project.
+
+    <Note>
+      After your pull request is opened, a link-validation build runs automatically. Ensure the build passes before expecting a review. If it fails, check the build logs and correct any errors in your contribution.
+    </Note>
+
+    Maintainers or other contributors may leave review comments. If changes are requested, add commits to your branch and squash them before pushing again — they will automatically update the existing pull request.
+  </Accordion>
+</AccordionGroup>
+
+## Format reference
+
+PR title and commit message formats:
+
+```text
+# PR title
+Add <API-name> API
+
+# Commit message
+Add <API-name> API to <Category>
+```
+
+Examples:
+
+```text
+# PR title
+Add Blockchain API
+
+# Commit message
+Add Blockchain API to Cryptocurrency
+```

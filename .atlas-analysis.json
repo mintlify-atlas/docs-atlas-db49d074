@@ -1,0 +1,80 @@
+{
+  "projectType": "general",
+  "projectName": "Public APIs",
+  "projectDescription": "A collaborative, community-curated list of free public APIs organized by category for developers to discover and integrate into their applications.",
+  "theme": "luma",
+  "primaryColor": "#040404",
+  "lightColor": "#ffffff",
+  "darkColor": "#848c8c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "how-to-use"
+            ]
+          },
+          {
+            "group": "API Categories",
+            "pages": [
+              "categories/overview",
+              "categories/animals-anime-entertainment",
+              "categories/business-finance-crypto",
+              "categories/development-tools",
+              "categories/data-science-ml",
+              "categories/government-open-data",
+              "categories/social-media-communication"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/authentication",
+              "guides/cors-https",
+              "guides/choosing-an-api"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Contribute",
+            "pages": [
+              "contributing/overview",
+              "contributing/adding-an-api",
+              "contributing/pull-request-guidelines"
+            ]
+          },
+          {
+            "group": "Data Access",
+            "pages": [
+              "data/json-api",
+              "data/categories-reference"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "52 API categories covering diverse developer needs",
+    "Over 1,400 curated public APIs with metadata",
+    "Per-entry Auth, HTTPS, and CORS status for each API",
+    "Auto-generated JSON database (resources.json, categories.json) for programmatic access",
+    "Community-driven curation with open contribution via pull requests",
+    "Alphabetically organized entries within each category for easy browsing"
+  ],
+  "publicApiSurface": [
+    "GET /db/resources.json — Full list of all APIs with metadata (API, Auth, Category, Cors, Description, HTTPS, Link)",
+    "GET /db/categories.json — List of all 52 API categories with name and slug",
+    "Octokit integration: octokit.rest.repos.getContent({ owner: 'marcelscruz', repo: 'public-apis', path: '/db/resources.json' })",
+    "Octokit integration: octokit.rest.repos.getContent({ owner: 'marcelscruz', repo: 'public-apis', path: '/db/categories.json' })"
+  ]
+}

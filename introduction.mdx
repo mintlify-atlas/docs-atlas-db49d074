@@ -1,0 +1,61 @@
+---
+title: "Introduction"
+description: "What Public APIs is, who it's for, and how to use it"
+---
+
+Public APIs is a community-maintained directory of free public APIs for developers. Every entry is contributed and reviewed by the open-source community, and the list spans 52 categories with 1,500+ APIs.
+
+Whether you're prototyping a side project, exploring what's possible with external data, or evaluating options before committing to an API, this directory gives you a structured, searchable starting point.
+
+## What's included
+
+Each API entry contains five fields:
+
+| Field | Type | Description |
+|---|---|---|
+| `API` | string | Name of the API, linking to its official documentation |
+| `Description` | string | Short summary of what the API does (max ~100 characters) |
+| `Auth` | string | Authentication method required: `apiKey`, `OAuth`, or empty (none) |
+| `HTTPS` | boolean | Whether the API endpoint uses HTTPS |
+| `Cors` | string | Whether cross-origin requests are supported: `yes`, `no`, or `unknown` |
+
+Here's an example entry from the live `resources.json` database:
+
+```json
+{
+  "API": "Dog Pics",
+  "Description": "Pictures of dogs based on the Stanford Dogs Dataset",
+  "Auth": "",
+  "HTTPS": true,
+  "Cors": "yes",
+  "Link": "https://dog.ceo/dog-api/",
+  "Category": "Animals"
+}
+```
+
+<Note>
+  The `/db` folder in the repository is auto-generated and updated on every commit to `main`. It contains `resources.json` (all APIs) and `categories.json` (all categories). Do not edit these files manually — they are derived from the source data.
+</Note>
+
+## Categories
+
+The directory covers 52 categories including:
+
+Animals, Anime, Anti-Malware, Art & Design, Authentication & Authorization, Blockchain, Books, Business, Calendar, Cloud Storage & File Sharing, Continuous Integration, Cryptocurrency, Currency Exchange, Data Validation, Development, Dictionaries, Documents & Productivity, Email, Entertainment, Environment, Events, Finance, Food & Drink, Games & Comics, Geocoding, Government, Health, Jobs, Machine Learning, Music, News, Open Data, Open Source Projects, Patent, Personality, Phone, Photography, Podcasts, Programming, Science & Math, Security, Shopping, Social, Sports & Fitness, Test Data, Text Analysis, Tracking, Transportation, URL Shorteners, Vehicle, Video, Weather.
+
+## Explore
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Fetch your first API entry in under 5 minutes.
+  </Card>
+  <Card title="Categories" icon="grid-2" href="/categories/overview">
+    Browse all 52 categories and find APIs by topic.
+  </Card>
+  <Card title="JSON API" icon="database" href="/data/json-api">
+    Access the full dataset programmatically via the GitHub-hosted JSON files.
+  </Card>
+  <Card title="Contributing" icon="code-pull-request" href="/contributing/overview">
+    Add a new API or improve existing entries.
+  </Card>
+</CardGroup>

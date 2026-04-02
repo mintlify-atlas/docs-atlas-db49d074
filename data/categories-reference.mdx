@@ -1,0 +1,79 @@
+---
+title: "Categories Reference"
+description: "Complete list of all 52 API categories with their slugs"
+---
+
+The `categories.json` file contains all 52 categories with human-readable names and URL-friendly slugs.
+
+The `Category` field in `resources.json` uses the **display name** (e.g., `"Weather"`), not the slug. To filter resources by category, match on the display name directly:
+
+```javascript
+// Filter resources.json by category display name
+const weatherApis = entries.filter(api => api.Category === 'Weather');
+
+// List all categories alphabetically from resources
+const categories = [...new Set(entries.map(api => api.Category))].sort();
+```
+
+The slugs from `categories.json` are useful for building URLs or UI navigation — they are not used as filter keys in `resources.json`.
+
+<Note>
+  To browse APIs by category, see [/categories/overview](/categories/overview).
+</Note>
+
+## All categories
+
+| Category Name | Slug |
+|---|---|
+| Animals | `animals` |
+| Anime | `anime` |
+| Anti-Malware | `anti-malware` |
+| Art & Design | `art-and-design` |
+| Authentication & Authorization | `authentication-and-authorization` |
+| Blockchain | `blockchain` |
+| Books | `books` |
+| Business | `business` |
+| Calendar | `calendar` |
+| Cloud Storage & File Sharing | `cloud-storage-and-file-sharing` |
+| Continuous Integration | `continuous-integration` |
+| Cryptocurrency | `cryptocurrency` |
+| Currency Exchange | `currency-exchange` |
+| Data Validation | `data-validation` |
+| Development | `development` |
+| Dictionaries | `dictionaries` |
+| Documents & Productivity | `documents-and-productivity` |
+| Email | `email` |
+| Entertainment | `entertainment` |
+| Environment | `environment` |
+| Events | `events` |
+| Finance | `finance` |
+| Food & Drink | `food-and-drink` |
+| Games & Comics | `games-and-comics` |
+| Geocoding | `geocoding` |
+| Government | `government` |
+| Health | `health` |
+| Jobs | `jobs` |
+| Machine Learning | `machine-learning` |
+| Music | `music` |
+| News | `news` |
+| Open Data | `open-data` |
+| Open Source Projects | `open-source-projects` |
+| Patent | `patent` |
+| Personality | `personality` |
+| Phone | `phone` |
+| Photography | `photography` |
+| Podcasts | `podcasts` |
+| Programming | `programming` |
+| Science & Math | `science-and-math` |
+| Security | `security` |
+| Shopping | `shopping` |
+| Social | `social` |
+| Sports & Fitness | `sports-and-fitness` |
+| Test Data | `test-data` |
+| Text Analysis | `text-analysis` |
+| Tracking | `tracking` |
+| Transportation | `transportation` |
+| URL Shorteners | `url-shorteners` |
+| Vehicle | `vehicle` |
+| Video | `video` |
+| Weather | `weather` |
